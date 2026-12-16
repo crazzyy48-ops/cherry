@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#3a0717">
+<title>Wasimmm! — Cherry's Birthday Celebration</title>
+<style>
+:root{--wine:#3a0717;--wine2:#5c1029;--wine3:#21040e;--gold:#e7c36f;--gold2:#fff0b8;--white:#fffaf0;--pink:#f3b9c9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--white);font-family:Georgia,serif;background:radial-gradient(ellipse at 50% 0%,#76243e 0,#3a0717 43%,#18030b 100%)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;background-image:radial-gradient(#f8d98a 1px,transparent 1px);background-size:31px 31px;mask-image:linear-gradient(to bottom,#000,transparent 75%)}
+#party{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.balloon{position:absolute;bottom:-180px;width:48px;height:62px;border-radius:50% 50% 46% 46%;opacity:.22;animation:floatUp linear infinite}
+.balloon:after{content:"";position:absolute;left:50%;top:60px;height:90px;border-left:1px solid #e9d5ad66}
+.balloon:nth-child(1){left:5%;background:#e7c36f;animation-duration:19s}
+.balloon:nth-child(2){left:24%;background:#fff1df;animation-duration:24s;animation-delay:-8s;transform:scale(.7)}
+.balloon:nth-child(3){left:77%;background:#b94d68;animation-duration:21s;animation-delay:-4s}
+.balloon:nth-child(4){left:91%;background:#e7c36f;animation-duration:26s;animation-delay:-12s;transform:scale(.8)}
+@keyframes floatUp{to{transform:translateY(-125vh) rotate(12deg)}}
+main{position:relative;z-index:1;width:min(100% - 24px,760px);margin:auto;padding:24px 0 45px;text-align:center}
+.topline{font:700 10px Arial;letter-spacing:4px;color:var(--gold);text-transform:uppercase}
+.hero{min-height:calc(100svh - 70px);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.hero h1{font-size:clamp(48px,12vw,88px);line-height:.92;margin:20px 0 10px;text-shadow:0 8px 30px #120009}
+.hero h1 span{display:block;font-size:.48em;color:var(--gold);font-style:italic;margin-top:14px}
+.hero p{font:14px/1.8 Arial;color:#f5dfd8;max-width:460px}
+.cake-wrap{position:relative;width:210px;height:185px;margin:20px auto 18px;animation:cakeBob 3s ease-in-out infinite}
+@keyframes cakeBob{50%{transform:translateY(-8px)}}
+.cake{position:absolute;bottom:10px;left:24px;width:162px;height:82px;border-radius:13px 13px 18px 18px;background:linear-gradient(#fff0d0 0 18%,#8f2744 18% 100%);box-shadow:0 12px 25px #16000888;border:2px solid #f1d28b}
+.cake:before{content:"";position:absolute;left:-3px;top:-17px;width:164px;height:31px;border-radius:50%;background:#fff0d9;border:2px solid #f4d48b}
+.cake:after{content:"";position:absolute;left:0;right:0;top:16px;height:8px;background:repeating-linear-gradient(90deg,#e9c16b 0 12px,#fff0d9 12px 24px)}
+.candle{position:absolute;z-index:2;left:102px;top:27px;width:7px;height:43px;border-radius:4px;background:repeating-linear-gradient(0deg,#fff 0 7px,#d8a94f 7px 14px)}
+.flame{position:absolute;left:98px;top:5px;width:16px;height:24px;border-radius:50% 50% 45% 45%;background:radial-gradient(#fff6b0 10%,#ffc34f 55%,#e65c26 100%);filter:drop-shadow(0 0 12px #ffb83d);animation:flicker .6s infinite alternate}
+@keyframes flicker{to{transform:scale(.82) rotate(7deg)}}
+.cake-plate{position:absolute;bottom:0;left:9px;width:192px;height:15px;border-radius:50%;background:linear-gradient(#fff0c2,#bd8737);box-shadow:0 5px 16px #120009}
+button{border:1px solid var(--gold);border-radius:5px;padding:14px 22px;background:linear-gradient(120deg,#f2d68b,#bd8737);color:#310817;font:700 11px Arial;letter-spacing:1.2px;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 25px #10000877;transition:.2s}
+button:hover{transform:translateY(-3px);filter:brightness(1.08)}
+.page{display:none;min-height:75vh;align-items:center;justify-content:center;padding:22px 0;perspective:1000px}
+.page.active{display:flex}
+.sheet{width:100%;max-width:650px;min-height:470px;position:relative;text-align:left;padding:clamp(25px,6vw,48px);background:linear-gradient(135deg,#fff9eb,#f1dfc2);color:#3a1020;border:8px double #c49a4c;box-shadow:0 24px 65px #090006aa}
+.sheet:before{content:"";position:absolute;inset:9px;border:1px solid #bd914a66;pointer-events:none}
+.sheet:after{content:"✦  ✦  ✦";position:absolute;right:23px;top:18px;color:#b38a42;letter-spacing:8px;font-size:13px}
+.sheet .num{font:700 10px Arial;letter-spacing:3px;color:#9b6d2e}
+.sheet h2{font-size:clamp(32px,7vw,49px);line-height:1.02;color:#701d37;margin:17px 0}
+.sheet p{font:15px/1.85 Arial,sans-serif;color:#492b32;margin:12px 0}
+.sheet b{color:#8b5422}
+.ribbon{display:inline-block;padding:7px 13px;background:#6b142f;color:#ffe6a1;font:700 10px Arial;letter-spacing:1px;transform:rotate(-2deg);margin:4px 0 13px}
+.pullquote{padding:15px 18px;margin:20px 0;border-left:4px solid #b98a3d;background:#f4e8d2;color:#7b2841;font:italic 19px/1.5 Georgia}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:25px;align-items:center}
+.nav button{padding:11px 16px;font-size:10px}
+.counter{font:700 10px Arial;letter-spacing:2px;color:#8a6331}
+#p1.active .sheet{animation:pageOne .8s both}
+#p2.active .sheet{animation:pageTwo .75s both}
+#p3.active .sheet{animation:pageThree .8s both}
+#p4.active .sheet{animation:pageFour .85s both}
+@keyframes pageOne{from{opacity:0;transform:translateX(-70px) rotateY(18deg)}to{opacity:1;transform:none}}
+@keyframes pageTwo{from{opacity:0;transform:scale(.82) rotate(-4deg)}to{opacity:1;transform:none}}
+@keyframes pageThree{from{opacity:0;transform:translateY(70px) rotateX(-12deg)}to{opacity:1;transform:none}}
+@keyframes pageFour{from{opacity:0;filter:blur(10px);transform:scale(1.08)}to{opacity:1;filter:blur(0);transform:none}}
+.wish-final{text-align:center!important}
+.signature{font:italic 25px Georgia;color:#8b2e4c;text-align:center;margin:24px 0 4px}
+.secret{display:none;background:#6b142f;color:#fff3dc;padding:18px;margin-top:18px;border:1px dashed #e8c675;font:14px/1.8 Arial}
+.secret.show{display:block;animation:pageTwo .5s}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:9}
+.conf{position:absolute;top:-15px;width:8px;height:13px;animation:drop linear forwards}
+@keyframes drop{to{transform:translateY(110vh) rotate(800deg)}}
+.footer{font:9px Arial;letter-spacing:3px;color:#e5c577;margin-top:25px}
+@media(max-width:480px){.sheet{min-height:520px;padding:27px 22px}.sheet p{font-size:14px}.page{min-height:80vh}.hero{min-height:85svh}}
+</style></head>
+<body>
+<div id="party"><i class="balloon"></i><i class="balloon"></i><i class="balloon"></i><i class="balloon"></i></div><div id="confetti"></div>
+<main>
+<section class="hero" id="hero">
+ <div class="topline">A birthday celebration made with love · Cherry</div>
+ <h1>HAPPY BIRTHDAY<span>WASIMMM! ❤️</span></h1>
+ <div class="cake-wrap"><div class="flame"></div><div class="candle"></div><div class="cake"></div><div class="cake-plate"></div></div>
+ <p>Tonight is all about you! Ready for a little trip through our Spy chaos, Space adventures and memories? 🎂</p>
+ <button id="begin">Let the celebration begin ✦</button>
+</section>
+<section class="page" id="p1"><article class="sheet">
+ <div class="num">01 — THE STORY SO FAR</div><div class="ribbon">A LITTLE THROWBACK</div>
+ <h2>From Spy strangers<br>to familiar faces. 🫶🏻</h2>
+ <p>Happiest Birthday, Wasimmm! ❤️🎂 I hope tumhara ye special day bahut saari khushiyan lekar aaye aur tumhari life mein hamesha sab kuch achha hota rahe.</p>
+ <p>Honestly, hame kaafi time ho gaya hai saath mein, but it's really nice ki itna time beetne ke baad bhi hamari dosti abhi tak bilkul nahi badli. 🫂🩷</p>
+ <p>I still remember how we all met through <b>Spy</b> and then dheere-dheere ek achhi si bonding ban gayi thi. 🫶🏻❤️ Raat mein sabke saath Spy khelna, woh random masti, hasi-mazaak, ek dusre ko pakadna, silly arguments aur bina kisi reason ke itna hasna, sab kuch kitna fun hai. 😋</p>
+ <div class="pullquote">“A random game lobby… and a whole lot of favourite memories.”</div>
+ <p>Spy ke saath-saath Space khelna aur woh saari late-night memories bhi honestly kaafi special hain. ❤️</p>
+ <div class="nav"><span class="counter">PAGE 1 / 4</span><button class="next">Next page →</button></div>
+</article></section>
+<section class="page" id="p2"><article class="sheet">
+ <div class="num">02 — THE WASIM SPECIAL</div><div class="ribbon">WARNING: TOO MUCH NAUGHTINESS</div>
+ <h2>Certified mastikhor.<br>Unapologetically YOU. 😭😂</h2>
+ <p>Aur tumhari badmashiyan toh alag hi level ki hain 😭😂 Tum sach mein sabse alag ho, itne mastikhor ho aur jo mann mein hota hai seedha bol dete ho, bina kuch soche.</p>
+ <p>Kabhi-kabhi toh tumhari baatein sunke samajh hi nahi aata hasun ya tumhe daantun.</p>
+ <div class="pullquote">Aur mujhe RCB ke naam se chidana toh kabhi nahi bhoolte ho tum! 😭</div>
+ <p>Matlab mauka mile na mile, tumhe bas mujhe tease karne ka bahana chahiye 😶. Kafi baar irritate bhi karte ho, but honestly tumhari ye saari harkatein hi tumhe baakiyon se alag banati hain🫶🏻.</p>
+ <p>Tumhare saath mazaak, nok-jhok aur random bakwaas ka apna hi maza hai. 😋</p>
+ <div class="nav"><button class="prev">← Back</button><span class="counter">PAGE 2 / 4</span><button class="next">Next page →</button></div>
+</article></section>
+<section class="page" id="p3"><article class="sheet">
+ <div class="num">03 — MEMORIES THAT STAY</div><div class="ribbon">TIME FLIES, BONDS STAY</div>
+ <h2>Some moments<br>never get old. ✨</h2>
+ <p>Pata hi nahi chala kab itna time nikal gaya, but those moments are still some of my favourite memories.✨❤️</p>
+ <p>Maybe ab pehle jaisa roz saath khelna ni hota, but that doesn't change the bond we all share💖. I'm genuinely glad ki hum Spy ke through mile aur itni saari achhi memories bani💗.</p>
+ <div class="pullquote">“Roz saath khelna zaroori nahi… dosti ka special rehna zaroori hai.”</div>
+ <p>I hope aage bhi hamari dosti aisi hi bani rahe, chahe kitna bhi time beet jaaye ya sabki lives kitni bhi busy ho jaayein. Bas tum hamesha aise hi rehna, apni mastikhor harkaton ke saath sabko hasate rehna aur kabhi apna ye funny side mat badalna.❤️‍🩹</p>
+ <div class="nav"><button class="prev">← Back</button><span class="counter">PAGE 3 / 4</span><button class="next">Final wish ✦</button></div>
+</article></section>
+<section class="page" id="p4"><article class="sheet wish-final">
+ <div class="num">04 — MAKE A WISH</div><div class="ribbon">THE BIG BIRTHDAY FINALE</div>
+ <h2>May your year<br>be as amazing as you! 💖</h2>
+ <p>I genuinely wish tum life mein jo bhi chaho woh sab achieve karo, tumhe hamesha achhe log milein aur tumhari life khushiyon se bhari rahe.</p>
+ <p>Stay the same crazy, funny and amazing person you are.💖 Once again, happiest birthday Wasimmm! Have the best year ahead, keep smiling, stay blessed..</p>
+ <div class="pullquote">Lots of love and best wishes! ❤️🫶🏻</div>
+ <div class="signature">With love,<br>Cherry ❤️</div>
+ <button id="secretBtn">A little extra birthday note 💌</button>
+ <div class="secret" id="secret">And Wasimmm… thank you for being part of so many fun memories. Keep being the same crazy person who makes everyone laugh (and sometimes gets on everyone's nerves 😭😂). I hope we keep collecting more silly, unforgettable memories together. Lots of love! 🩷</div>
+ <div class="nav"><button class="prev">← Revisit pages</button><span class="counter">MADE WITH LOVE</span><button id="again">Replay celebration ↻</button></div>
+</article></section>
+<div class="footer">CAKE · CONFETTI · CHAOS · FRIENDSHIP — CHERRY</div>
+</main>
+<script>
+const ids=['hero','p1','p2','p3','p4'];let page=0;
+function go(n){document.getElementById(ids[page]).style.display='none';page=n;const el=document.getElementById(ids[page]);el.style.display=page===0?'flex':'flex';el.classList.remove('active');void el.offsetWidth;el.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});if(page===4)partyConfetti()}
+document.querySelectorAll('.page').forEach(x=>x.style.display='none');
+document.getElementById('begin').onclick=()=>go(1);
+document.querySelectorAll('.next').forEach(b=>b.onclick=()=>go(Math.min(4,page+1)));
+document.querySelectorAll('.prev').forEach(b=>b.onclick=()=>go(Math.max(1,page-1)));
+function partyConfetti(){const root=document.getElementById('confetti');for(let i=0;i<120;i++){let e=document.createElement('i');e.className='conf';e.style.left=Math.random()*100+'vw';e.style.background=['#e7c36f','#fffaf0','#f3b9c9','#b64a66'][i%4];e.style.animationDuration=(2.5+Math.random()*3)+'s';e.style.animationDelay=Math.random()*.7+'s';root.appendChild(e);setTimeout(()=>e.remove(),6500)}}
+document.getElementById('secretBtn').onclick=()=>{document.getElementById('secret').classList.toggle('show');partyConfetti()};
+document.getElementById('again').onclick=()=>{document.getElementById('secret').classList.remove('show');go(0)};
+</script></body></html>
